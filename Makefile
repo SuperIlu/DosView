@@ -78,7 +78,7 @@ RANLIB=$(CROSS_PLATFORM)ranlib
 export
 
 MKDIRPRG=mkdir
-UPXPRG=./upx/upx
+UPXPRG=upx
 ZIPPRG=zip
 SHPRG=bash
 RMPRG=rm
