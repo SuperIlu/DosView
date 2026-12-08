@@ -1,9 +1,9 @@
 Begin3
 Title:          DosView
-Version:        1.8
+Version:        1.9
 Entered-date:   2026-01-03
 Description:    Image viewer/converter for modern image formats
-Summary:        DosView can view and convert images. Supported formats are BMP, PCX, TGA, LBM, QOI, JPG, PNG, WEBP, TIFF, JPEG 2000, PBM, PPM, RAS, GIF, PSD, HDR, PIC
+Summary:        DosView can view and convert images. Supported formats are BMP, PCX, TGA, LBM, QOI, JPG, PNG, WEBP, TIFF, JPEG 2000, PBM, PPM, RAS, GIF, PSD, HDR, PIC, JPEG XL
 Changes:        Bugfixes and updates
 Keywords:       jpeg, png, jpeg2000, webp, tiff, qoi
 Author:         SuperIlu
@@ -12,5 +12,5 @@ Primary-site:   https://github.com/SuperIlu/DosView
 Original-site:  https://github.com/SuperIlu/DosView
 Platforms:      DOS
 Copying-policy: Various Licenses, See LICENSE file
-Modified-date:  2026-10-24
+Modified-date:  2026-12-07
 End

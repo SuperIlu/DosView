@@ -1,3 +1,24 @@
+/*
+MIT License
+
+Copyright (c) 2023-2026 Andre Seidelt <superilu@yahoo.com>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
 #include <conio.h>
 #include <stdarg.h>
 
@@ -11,6 +32,7 @@
 #include "format-tiff.h"
 #include "format-jasper.h"
 #include "format-stb.h"
+#include "format-jpegxl.h"
 
 #define EXIT_SUCCESS 0
 #define EXIT_FAILURE 1
@@ -19,7 +41,7 @@
 
 #define MIN_ZOOM 100
 
-#define FORMATS_READ "BMP, PCX, TGA, QOI, JPG, PNG, WEB, TIF, JP2, GIF\n                 PNM, PBM, PGM, PPM, LBM, PSD, HDR, PIC"
+#define FORMATS_READ "BMP, PCX, TGA, QOI, JPG, PNG, WEB, TIF, JP2, GIF\n                 PNM, PBM, PGM, PPM, LBM, PSD, HDR, PIC, JXL"
 #define FORMATS_WRITE "BMP, PCX, TGA, QOI, JPG, PNG, WEB, TIF, JP2, GIF\n                 PNM, PBM, PGM, PPM"
 
 int output_quality = 95;
@@ -41,7 +63,7 @@ static char* lastError;
  * @param out stream to use
  */
 static void banner(FILE* out) {
-    fputs("This is DosView 1.8 (https://github.com/SuperIlu/DosView)\n", out);
+    fputs("This is DosView 1.9 (https://github.com/SuperIlu/DosView)\n", out);
     fputs("(c) 2023-2026 by Andre Seidelt <superilu@yahoo.com> and others.\n", out);
     fputs("See LICENSE for detailed licensing information.\n", out);
     fputs("\n", out);
@@ -252,6 +274,7 @@ static void register_formats() {
     register_bitmap_file_type("psd", load_stb, NULL, NULL);
     register_bitmap_file_type("hdr", load_stb, NULL, NULL);
     register_bitmap_file_type("pic", load_stb, NULL, NULL);
+    register_bitmap_file_type("jxl", load_jxl, NULL, NULL);
 
     // add all netpbm formats
     register_bitmap_file_type("pnm", load_jasper, save_jasper, NULL);

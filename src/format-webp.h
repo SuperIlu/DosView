@@ -1,7 +1,7 @@
 /*
 MIT License
 
-Copyright (c) 2023 Andre Seidelt <superilu@yahoo.com>
+Copyright (c) 2023-2026 Andre Seidelt <superilu@yahoo.com>ndre Seidelt <superilu@yahoo.com>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -25,7 +25,7 @@ SOFTWARE.
 
 #include "main.h"
 
-extern BITMAP *load_webp(AL_CONST char *filename, RGB *pal);
-extern int save_webp(AL_CONST char *fname, BITMAP *bm, AL_CONST RGB *pal);
+extern BITMAP* load_webp(AL_CONST char* filename, RGB* pal);
+extern int save_webp(AL_CONST char* fname, BITMAP* bm, AL_CONST RGB* pal);
 
 #endif  // __FORMAT_WEBP__

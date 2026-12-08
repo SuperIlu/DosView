@@ -15,6 +15,8 @@ Please note: Although `DosView` should work from a i386 upwards, this programm c
 
 The source is on [GitHub](https://github.com/SuperIlu/DosView/)
 
+**DISCLAIMER:** DosView was not developed using any AI tools whatsoever. 3rd party libraries like jxldec and/or other are/may be. If you follow a strict "no AI" policy please don't use DosView.
+
 # Usage
 
 ## Supported formats
@@ -29,6 +31,7 @@ The source is on [GitHub](https://github.com/SuperIlu/DosView/)
 - WEBP (using the `.WEB` file extension)
 - TIFF (using the `.TIF` file extension): only first image
 - JPEG 2000 (using the `.JP2` file extension)
+- JPEG XL (using the `.JXL` file extension)
 - PBM PPM
 - RAS
 - GIF: only first image
@@ -94,7 +97,10 @@ Please see the attached [LICENSE](LICENSE) file for the license of all involved 
 * image conversion always needs a working display mode (Allegros fault)
 
 # Changelog
-### 1.8 / January 4th
+### 1.9 / December 7th, 2026
+* Added JPEG XL decoding using jxldec
+
+### 1.8 / October 24th, 2026
 * Updated zlib to 1.3.2
 * Updated libwebp to 1.6.0
 * Updated libjasper to 4.2.9

@@ -1,3 +1,24 @@
+/*
+MIT License
+
+Copyright (c) 2023-2026 Andre Seidelt <superilu@yahoo.com>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
 #include "main.h"
 #include "format-jpeg.h"
 
@@ -47,7 +68,7 @@ struct my_error_mgr {
     jmp_buf setjmp_buffer; /* for return to caller */
 };
 
-typedef struct my_error_mgr *my_error_ptr;
+typedef struct my_error_mgr* my_error_ptr;
 
 /*
  * Here's the routine that will replace the standard error_exit method:
@@ -66,7 +87,7 @@ my_error_exit(j_common_ptr cinfo) {
     longjmp(myerr->setjmp_buffer, 1);
 }
 
-BITMAP *load_jpeg(AL_CONST char *filename, RGB *pal) {
+BITMAP* load_jpeg(AL_CONST char* filename, RGB* pal) {
     /* This struct contains the JPEG decompression parameters and pointers to
      * working space (which is allocated as needed by the JPEG library).
      */
@@ -77,7 +98,7 @@ BITMAP *load_jpeg(AL_CONST char *filename, RGB *pal) {
      */
     struct my_error_mgr jerr;
     /* More stuff */
-    FILE *infile;      /* source file */
+    FILE* infile;      /* source file */
     JSAMPARRAY buffer; /* Output row buffer */
     int row_stride;    /* physical row width in output buffer */
 
@@ -144,7 +165,7 @@ BITMAP *load_jpeg(AL_CONST char *filename, RGB *pal) {
         return NULL;
     }
 
-    BITMAP *bm = create_bitmap_ex(32, cinfo.output_width, cinfo.output_height);
+    BITMAP* bm = create_bitmap_ex(32, cinfo.output_width, cinfo.output_height);
     if (!bm) {
         DEBUGF("Can't create bitmap: %s", allegro_error);
         jpeg_destroy_decompress(&cinfo);
@@ -226,7 +247,7 @@ BITMAP *load_jpeg(AL_CONST char *filename, RGB *pal) {
     return bm;
 }
 
-int save_jpeg(AL_CONST char *filename, BITMAP *bm, AL_CONST RGB *pal) {
+int save_jpeg(AL_CONST char* filename, BITMAP* bm, AL_CONST RGB* pal) {
     const int NUM_COMPONENTS = 3;
 
     /* This struct contains the JPEG compression parameters and pointers to
@@ -246,7 +267,7 @@ int save_jpeg(AL_CONST char *filename, BITMAP *bm, AL_CONST RGB *pal) {
      */
     struct jpeg_error_mgr jerr;
     /* More stuff */
-    FILE *outfile;           /* target file */
+    FILE* outfile;           /* target file */
     JSAMPROW row_pointer[1]; /* pointer to JSAMPLE row[s] */
     int row_stride;          /* physical row width in image buffer */
 
@@ -311,7 +332,7 @@ int save_jpeg(AL_CONST char *filename, BITMAP *bm, AL_CONST RGB *pal) {
      */
     row_stride = bm->w * NUM_COMPONENTS; /* JSAMPLEs per row in image_buffer */
 
-    uint8_t *rgba = malloc(row_stride * NUM_COMPONENTS);
+    uint8_t* rgba = malloc(row_stride * NUM_COMPONENTS);
     if (!rgba) {
         fclose(outfile);
         jpeg_destroy_compress(&cinfo);
@@ -323,7 +344,7 @@ int save_jpeg(AL_CONST char *filename, BITMAP *bm, AL_CONST RGB *pal) {
          * Here the array is only one element long, but you could pass
          * more than one scanline at a time if that's more convenient.
          */
-        uint8_t *ptr = rgba;
+        uint8_t* ptr = rgba;
         int y = cinfo.next_scanline;
         for (int x = 0; x < bm->w; x++) {
             uint32_t argb = getpixel(bm, x, y);

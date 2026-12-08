@@ -1,7 +1,7 @@
 /*
 MIT License
 
-Copyright (c) 2019-2021 Andre Seidelt <superilu@yahoo.com>
+Copyright (c) 2023-2026 Andre Seidelt <superilu@yahoo.com>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -37,24 +37,24 @@ SOFTWARE.
  *
  * @return BITMAP* or NULL if loading fails
  */
-BITMAP *load_webp(AL_CONST char *filename, RGB *pal) {
-    uint8_t *buffer;
+BITMAP* load_webp(AL_CONST char* filename, RGB* pal) {
+    uint8_t* buffer;
     size_t size;
 
     DEBUGF("trying %s\n", filename);
 
-    if (!ut_read_file(filename, (void **)&buffer, &size)) {
+    if (!ut_read_file(filename, (void**)&buffer, &size)) {
         return NULL;
     }
 
     DEBUGF("loaded %p, size %ld\n", buffer, size);
 
     int width, height;
-    uint8_t *rgba = WebPDecodeRGBA(buffer, size, &width, &height);
+    uint8_t* rgba = WebPDecodeRGBA(buffer, size, &width, &height);
     if (rgba) {
         DEBUGF("WEBP is %dx%d\n", width, height);
         // create bitmap
-        BITMAP *bm = create_bitmap_ex(32, width, height);
+        BITMAP* bm = create_bitmap_ex(32, width, height);
         if (!bm) {
             WebPFree(rgba);
             free(buffer);
@@ -91,15 +91,15 @@ BITMAP *load_webp(AL_CONST char *filename, RGB *pal) {
  *
  * @return true for success, else false
  */
-int save_webp(AL_CONST char *fname, BITMAP *bm, AL_CONST RGB *pal) {
+int save_webp(AL_CONST char* fname, BITMAP* bm, AL_CONST RGB* pal) {
     int ret = -1;
 
-    uint8_t *rgba = malloc(bm->w * bm->h * NUM_CHANNELS);
+    uint8_t* rgba = malloc(bm->w * bm->h * NUM_CHANNELS);
     if (!rgba) {
         return ret;
     }
 
-    uint8_t *ptr = rgba;
+    uint8_t* ptr = rgba;
     for (int y = 0; y < bm->h; y++) {
         for (int x = 0; x < bm->w; x++) {
             uint32_t argb = getpixel(bm, x, y);
@@ -115,11 +115,11 @@ int save_webp(AL_CONST char *fname, BITMAP *bm, AL_CONST RGB *pal) {
         }
     }
 
-    uint8_t *output;
+    uint8_t* output;
     // size_t size = WebPEncodeLosslessRGBA(rgba, bm->w, bm->h, bm->w * NUM_CHANNELS, &output); // this uses to much memory!
     size_t size = WebPEncodeRGBA(rgba, bm->w, bm->h, bm->w * NUM_CHANNELS, output_quality, &output);
     if (size > 0) {
-        FILE *out = fopen(fname, "wb");
+        FILE* out = fopen(fname, "wb");
         if (out) {
             size_t num_written = fwrite(output, 1, size, out);
             ret = (num_written != size) ? -1 : 0;

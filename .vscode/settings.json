@@ -31,5 +31,7 @@
 		"stb_image.h": "c",
 		"aintdos.h": "c",
 		"aintern.h": "c"
-	}
+	},
+	"makefile.configureOnOpen": false,
+	"auto-scroll.enabled": false
 }

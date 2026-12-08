@@ -17,6 +17,7 @@ TIFF		= $(THIRDPARTY)/tiff-4.7.2
 JASPER		= $(THIRDPARTY)/jasper-4.2.9
 ALGIF		= $(THIRDPARTY)/algif_1.3
 STB			= $(THIRDPARTY)/stb
+JXL			= $(THIRDPARTY)/jxldec
 
 JASPER_BUILD=$(THIRDPARTY)/djgpp-jasper
 
@@ -39,6 +40,7 @@ INCLUDES = \
 	-I$(realpath $(ALGIF))/src \
 	-I$(realpath $(JPEG)) \
 	-I$(realpath $(STB)) \
+	-I$(realpath $(JXL)) \
 	-I$(realpath $(TIFF))/libtiff \
 	-I$(realpath $(JASPER))/src/libjasper/include \
 	-I$(realpath $(JASPER_BUILD))/src/libjasper/include \
@@ -89,6 +91,8 @@ GITPRG=git
 MPARA=-j8
 
 PARTS= \
+	$(BUILDDIR)/jxl.o \
+	$(BUILDDIR)/format-jpegxl.o \
 	$(BUILDDIR)/format-stb.o \
 	$(BUILDDIR)/format-jasper.o \
 	$(BUILDDIR)/format-qoi.o \
@@ -136,7 +140,7 @@ $(EXE): init libz alpng algif libwebp libjpeg libtiff libjasper $(PARTS)
 $(BUILDDIR)/%.o: src/%.c Makefile
 	$(CC) $(CFLAGS) -c $< -o $@
 
-$(BUILDDIR)/loadpng/%.o: $(LOADPNG)/%.c Makefile
+$(BUILDDIR)/%.o: $(JXL)/%.c Makefile
 	$(CC) $(CFLAGS) -c $< -o $@
 
 zip: all
@@ -145,7 +149,7 @@ zip: all
 	$(ZIPPRG) -9 $(RELZIP) $(EXE) $(UPXEXE) CWSDPMI.EXE LICENSE *.md
 
 init: configure_tiff
-	$(MKDIRPRG) -p $(BUILDDIR) $(BUILDDIR)/loadpng
+	$(MKDIRPRG) -p $(BUILDDIR)
 
 clean:
 	$(RMPRG) -rf $(BUILDDIR)/

@@ -1,7 +1,7 @@
 /*
 MIT License
 
-Copyright (c) 2019-2021 Andre Seidelt <superilu@yahoo.com>
+Copyright (c) 2023-2026 Andre Seidelt <superilu@yahoo.com>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -36,13 +36,13 @@ SOFTWARE.
  *
  * @return BITMAP* or NULL if loading fails
  */
-BITMAP *load_tiff(AL_CONST char *filename, RGB *pal) {
-    TIFF *tif = TIFFOpen(filename, "r");
+BITMAP* load_tiff(AL_CONST char* filename, RGB* pal) {
+    TIFF* tif = TIFFOpen(filename, "r");
     DEBUGF("TIFF = %p\n", tif);
     if (tif) {
         uint32_t w, h;
         size_t npixels;
-        uint32_t *raster;
+        uint32_t* raster;
 
         TIFFGetField(tif, TIFFTAG_IMAGEWIDTH, &w);
         TIFFGetField(tif, TIFFTAG_IMAGELENGTH, &h);
@@ -50,7 +50,7 @@ BITMAP *load_tiff(AL_CONST char *filename, RGB *pal) {
         DEBUGF("TIFF is %ldx%ld\n", w, h);
 
         // create bitmap
-        BITMAP *bm = create_bitmap_ex(32, w, h);
+        BITMAP* bm = create_bitmap_ex(32, w, h);
         if (!bm) {
             TIFFClose(tif);
             return NULL;
@@ -58,12 +58,12 @@ BITMAP *load_tiff(AL_CONST char *filename, RGB *pal) {
         DEBUGF("bm = %p\n", bm);
 
         npixels = w * h;
-        raster = (uint32_t *)_TIFFmalloc(npixels * sizeof(uint32_t));
+        raster = (uint32_t*)_TIFFmalloc(npixels * sizeof(uint32_t));
         DEBUGF("raster = %p\n", raster);
         if (raster != NULL) {
             if (TIFFReadRGBAImage(tif, w, h, raster, 0)) {
                 // copy RGBA data in BITMAP
-                uint8_t *rgba = (uint8_t *)raster;
+                uint8_t* rgba = (uint8_t*)raster;
                 for (int y = 0; y < h; y++) {
                     unsigned int yIdx = (h - y) * NUM_CHANNELS * w;  // TIFF is loaded bottom up
                     for (int x = 0; x < w; x++) {
@@ -102,9 +102,9 @@ BITMAP *load_tiff(AL_CONST char *filename, RGB *pal) {
  *
  * @return true for success, else false
  */
-int save_tiff(AL_CONST char *fname, BITMAP *bm, AL_CONST RGB *pal) {
+int save_tiff(AL_CONST char* fname, BITMAP* bm, AL_CONST RGB* pal) {
     int ret = -1;
-    TIFF *out = TIFFOpen(fname, "w");
+    TIFF* out = TIFFOpen(fname, "w");
 
     if (!out) {
         return ret;
@@ -126,14 +126,14 @@ int save_tiff(AL_CONST char *fname, BITMAP *bm, AL_CONST RGB *pal) {
     // size_t linebytes = NUM_CHANNELS * bm->w;  // length in memory of one row of pixel in the image.
     // DEBUGF("linebytes=%ld, scanlinesize=%ld\n", linebytes, TIFFScanlineSize(out));
 
-    unsigned char *buf = (unsigned char *)_TIFFmalloc(TIFFScanlineSize(out));  // buffer used to store the row of pixel information for writing to file
+    unsigned char* buf = (unsigned char*)_TIFFmalloc(TIFFScanlineSize(out));  // buffer used to store the row of pixel information for writing to file
 
     // We set the strip size of the file to be size of one row of pixels
     TIFFSetField(out, TIFFTAG_ROWSPERSTRIP, TIFFDefaultStripSize(out, bm->w * NUM_CHANNELS));
 
     // Now writing image to the file one strip at a time
     for (uint32_t row = 0; row < bm->h; row++) {
-        uint8_t *ptr = buf;
+        uint8_t* ptr = buf;
         // int y = (bm->h - row - 1);
         int y = row;
         for (int x = 0; x < bm->w; x++) {

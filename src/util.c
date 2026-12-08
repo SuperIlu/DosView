@@ -1,7 +1,7 @@
 /*
 MIT License
 
-Copyright (c) 2019-2021 Andre Seidelt <superilu@yahoo.com>
+Copyright (c) 2023-2026 Andre Seidelt <superilu@yahoo.com>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -35,9 +35,9 @@ SOFTWARE.
  *
  * @return a newly malloced() string or NULL if out of memory.
  */
-char *ut_clone_string(const char *str) {
+char* ut_clone_string(const char* str) {
     size_t len = strlen(str) + 1;
-    char *ret = malloc(len);
+    char* ret = malloc(len);
     if (!ret) {
         return NULL;
     }
@@ -54,7 +54,7 @@ char *ut_clone_string(const char *str) {
  * @return true if the string ends with suffix
  * @return false if the string does not end with suffix
  */
-bool ut_endsWith(const char *str, const char *suffix) {
+bool ut_endsWith(const char* str, const char* suffix) {
     if (!str || !suffix) return false;
     size_t lenstr = strlen(str);
     size_t lensuffix = strlen(suffix);
@@ -69,8 +69,8 @@ bool ut_endsWith(const char *str, const char *suffix) {
  *
  * @return everything after the last "." or an empty string if the was no dot.
  */
-const char *ut_getFilenameExt(const char *filename) {
-    const char *dot = strrchr(filename, '.');
+const char* ut_getFilenameExt(const char* filename) {
+    const char* dot = strrchr(filename, '.');
     if (!dot || dot == filename) return "";
     return dot + 1;
 }
@@ -81,8 +81,8 @@ const char *ut_getFilenameExt(const char *filename) {
  * @param filename the name of the file.
  * @return true if the file exists and can be opened for reading, else false.
  */
-bool ut_file_exists(const char *filename) {
-    FILE *f = fopen(filename, "r");
+bool ut_file_exists(const char* filename) {
+    FILE* f = fopen(filename, "r");
     if (f) {
         fclose(f);
         return true;
@@ -101,9 +101,9 @@ bool ut_file_exists(const char *filename) {
  * @return true if the file could be read, buf and size will return valid values
  * @return false if an error occured, buf and size will be 0.
  */
-bool ut_read_file(const char *fname, void **buf, size_t *size) {
-    FILE *f;
-    char *s;
+bool ut_read_file(const char* fname, void** buf, size_t* size) {
+    FILE* f;
+    char* s;
     int n, t;
 
     *buf = NULL;

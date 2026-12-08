@@ -1,7 +1,7 @@
 /*
 MIT License
 
-Copyright (c) 2019-2021 Andre Seidelt <superilu@yahoo.com>
+Copyright (c) 2023-2026 Andre Seidelt <superilu@yahoo.com>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -42,16 +42,16 @@ SOFTWARE.
  * @param pal pallette (is ignored)
  * @return BITMAP* or NULL if loading fails
  */
-BITMAP *load_stb(AL_CONST char *filename, RGB *pal) {
+BITMAP* load_stb(AL_CONST char* filename, RGB* pal) {
     int width;
     int height;
     int channels_in_file;
-    uint8_t *rgba = stbi_load(filename, &width, &height, &channels_in_file, NUM_CHANNELS);
+    uint8_t* rgba = stbi_load(filename, &width, &height, &channels_in_file, NUM_CHANNELS);
 
     DEBUGF("image is %dx%dx%d\n", width, height, channels_in_file);
 
     // create bitmap
-    BITMAP *bm = create_bitmap_ex(32, width, height);
+    BITMAP* bm = create_bitmap_ex(32, width, height);
     if (!bm) {
         stbi_image_free(rgba);
         return NULL;

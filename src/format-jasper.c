@@ -1,16 +1,37 @@
+/*
+MIT License
+
+Copyright (c) 2023-2026 Andre Seidelt <superilu@yahoo.com>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
 #include "main.h"
 #include "jasper/jasper.h"
 #include "format-jasper.h"
 
 #ifdef DEBUG_ENABLED
-static int jp2_vlogmsgf_stdout(jas_logtype_t type, const char *fmt, va_list ap) {
+static int jp2_vlogmsgf_stdout(jas_logtype_t type, const char* fmt, va_list ap) {
     JAS_UNUSED(type);
     int result = vfprintf(stdout, fmt, ap);
     return result;
 }
 #endif
 
-BITMAP *load_jasper(AL_CONST char *filename, RGB *pal) {
+BITMAP* load_jasper(AL_CONST char* filename, RGB* pal) {
     // init jasper
     jas_conf_clear();
     static jas_std_allocator_t allocator;
@@ -37,7 +58,7 @@ BITMAP *load_jasper(AL_CONST char *filename, RGB *pal) {
     DEBUGF("LOAD: jasper initialized\n");
 
     // open image stream
-    jas_stream_t *in;
+    jas_stream_t* in;
     if (!(in = jas_stream_fopen(filename, "rb"))) {
         DEBUGF("error: cannot open input image file %s\n", filename);
         jas_cleanup_thread();
@@ -46,7 +67,7 @@ BITMAP *load_jasper(AL_CONST char *filename, RGB *pal) {
     }
 
     // load image data
-    jas_image_t *image;
+    jas_image_t* image;
     if (!(image = jas_image_decode(in, -1, ""))) {
         DEBUGF("error: cannot load image data\n");
         jas_cleanup_thread();
@@ -72,8 +93,8 @@ BITMAP *load_jasper(AL_CONST char *filename, RGB *pal) {
     DEBUGF("height = %d\n", height);
 
     // convert colors
-    jas_cmprof_t *outprof = NULL;
-    jas_image_t *altimage;
+    jas_cmprof_t* outprof = NULL;
+    jas_image_t* altimage;
     if (!(outprof = jas_cmprof_createfromclrspc(JAS_CLRSPC_SRGB))) {
         DEBUGF("Can't change colorspace 1\n");
         jas_image_destroy(image);
@@ -92,7 +113,7 @@ BITMAP *load_jasper(AL_CONST char *filename, RGB *pal) {
     jas_cmprof_destroy(outprof);
 
     // create bitmap
-    BITMAP *bm = create_bitmap_ex(32, width, height);
+    BITMAP* bm = create_bitmap_ex(32, width, height);
     if (!bm) {
         DEBUGF("Can't create bitmap\n");
         jas_image_destroy(image);
@@ -132,7 +153,7 @@ BITMAP *load_jasper(AL_CONST char *filename, RGB *pal) {
     return bm;
 }
 
-int save_jasper(AL_CONST char *filename, BITMAP *bm, AL_CONST RGB *pal) {
+int save_jasper(AL_CONST char* filename, BITMAP* bm, AL_CONST RGB* pal) {
     char outopts[100];
     snprintf(outopts, sizeof(outopts), "rate=%f", (float)output_quality / 100.0f);
 
@@ -173,7 +194,7 @@ int save_jasper(AL_CONST char *filename, BITMAP *bm, AL_CONST RGB *pal) {
         return -1;
     }
 
-    jas_stream_t *out;
+    jas_stream_t* out;
     if (!(out = jas_stream_fopen(filename, "w+b"))) {
         DEBUGF("error: cannot open output image file %s\n", filename);
         jas_cleanup_thread();
@@ -183,7 +204,7 @@ int save_jasper(AL_CONST char *filename, BITMAP *bm, AL_CONST RGB *pal) {
 
     /* Create an image of the correct size. */
     const int NUM_COMPONENTS = 3;
-    jas_image_t *image;
+    jas_image_t* image;
     jas_image_cmptparm_t cmptparms[3];
     for (int i = 0; i < NUM_COMPONENTS; ++i) {
         cmptparms[i].tlx = 0;
@@ -207,7 +228,7 @@ int save_jasper(AL_CONST char *filename, BITMAP *bm, AL_CONST RGB *pal) {
     jas_image_setcmpttype(image, 1, JAS_IMAGE_CT_COLOR(JAS_CLRSPC_CHANIND_RGB_G));
     jas_image_setcmpttype(image, 2, JAS_IMAGE_CT_COLOR(JAS_CLRSPC_CHANIND_RGB_B));
 
-    jas_matrix_t *data[3];
+    jas_matrix_t* data[3];
     for (int cmptno = 0; cmptno < NUM_COMPONENTS; ++cmptno) {
         if (!(data[cmptno] = jas_matrix_create(1, bm->w))) {
             DEBUGF("error: cannot create matrix\n");
